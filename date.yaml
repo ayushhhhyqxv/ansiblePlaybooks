@@ -1,0 +1,6 @@
+-
+  name : date Playbook
+  hosts : servers
+  tasks:
+    - name : dateOfServer
+      command : date  # would execute on server but wont show anything in CLI ! 

@@ -1,0 +1,15 @@
+-
+  name : nginxInstall
+  hosts : servers
+  become : yes # To act as root user or superuser !
+  tasks : 
+    - name : nginx-download
+      apt : # for ubuntu
+      name : nginx
+      state : latest
+    - name : nginx-service
+      service : 
+        name : nginx
+        state : started  # can stop too using "stopped"
+        enable : yes  # no true or false works in ansible !
+        
