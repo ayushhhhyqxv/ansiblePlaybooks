@@ -1,0 +1,18 @@
+-
+  name : docker
+  hosts : server
+  become : yes
+  tasks : 
+    - name : dockerInstall
+      apt : 
+        name : docker
+        state : latest
+      when : ansible_distribution=='CentOS' or ansible_distribution=='Red Hat Enterprise Linux'
+
+# installing docker only for CentOS or redhat linux version
+
+    - name : apacheInstall
+      apt : 
+        name : apache
+        state : latest
+      when : ansible_distribution=='Debian' or ansible_distribution=='Ubuntu'
